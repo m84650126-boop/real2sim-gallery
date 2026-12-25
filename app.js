@@ -157,7 +157,7 @@ function comparison(){
  <div class="transport still" hidden><div class="row">${m.frames?.map(([label],j)=>`<button data-frame="${j}">${label}</button>`).join('')||''}</div>${btn('expandStill','全屏','full')}</div>
  <div class="loading">加载对比画面</div></section>
  <div class="tray"><div class="between"><div class="row"><h2>场景选择</h2><span class="num">${String(sceneId+1).padStart(2,'0')} / ${db.scenes.length}</span></div>
- <div class="row">${btn('prev','上一场景','left')}${btn('next','下一场景','right')}</div></div>
+ <div class="row"><button id="benchLink">EGO6 · 五组工作台 ${icon('arrow')}</button>${btn('prev','上一场景','left')}${btn('next','下一场景','right')}</div></div>
  <div class="film">${db.scenes.map((v,i)=>`<button class="tile ${i===sceneId?'on':''}" data-i="${i}"><img alt=""><small>${v.k}</small><span class="title">${v.title}</span></button>`).join('')}</div></div>
  <section class="block"><div class="between"><h2>${m.src} · ${m.k}</h2>${m.cols===3?`<select id="version" aria-label="选择重建对比版本"><option value="2">${labels[2]} 重建</option><option value="1">${labels[1]} 重建</option></select>`:''}</div><p>${escape(m.desc)}</p>
  <div class="row"><button class="soft" id="items">${icon('asset')}相关资产</button><button class="outline" id="videos">${icon('media')}更多影像</button><button class="outline" id="metrics">${icon('stats')}复测记录</button></div></section>`
@@ -217,7 +217,7 @@ function comparison(){
  }
  async function loadMode(){
   let state=mode===2?2:m.frames?3:1
-  area.classList.toggle('slide',mode===1);ref.textContent=labels[col]+' 重建';ref.hidden=mode===2
+  area.classList.toggle('slide',mode===1);ref.textContent=labels[col].includes('重建')?labels[col]:labels[col]+' 重建';ref.hidden=mode===2
   $('#controls').hidden=state===3;$('.still').hidden=state!==3
   $$('[data-mode]').forEach(b=>b.classList.toggle('on',Number(b.dataset.mode)===mode))
   if(state===valid){paint();return}
@@ -245,6 +245,13 @@ function comparison(){
  $$('[data-frame]').forEach(b=>b.onclick=()=>{frame=+b.dataset.frame;still().catch(()=>fail(loader,'静帧加载失败',()=>go('scene')))})
  if($('#version'))$('#version').onchange=e=>{col=+e.target.value;if(mode===2){mode=0;loadMode()}ref.textContent=labels[col]+' 重建';paint()}
  $('#enter').onclick=enterWorld;$('#items').onclick=()=>seeAssets(m.k)
+ $('#benchLink').onclick=()=>seeMedia('EGO6')
+ if(m.k==='H02'){
+  const food=document.createElement('button')
+  food.className='soft';food.textContent='查看食品包装对照'
+  food.onclick=()=>seeMedia('H02',Math.max(0,db.media.filter(x=>x.g==='H02').findIndex(x=>x.n.includes('包装替换'))))
+  $('#items').before(food)
+ }
  $('#metrics').onclick=()=>{tableId=4;go('stats')}
  $('#videos').onclick=()=>{const g=m.k.startsWith('N')?'V11r':m.k;seeMedia(g,m.k.startsWith('N')?db.media.filter(x=>x.g===g).findIndex(x=>x.n.includes(m.k)):0)}
  const strip=$('.film')
