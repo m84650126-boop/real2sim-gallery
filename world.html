@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob: data:; img-src data: blob:; connect-src blob: data:; style-src 'unsafe-inline'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Real2Sim · 工作台</title></head><body>
+<script>
+if(parent!==window){
+ function receive(e){
+  if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='r2s:scene'||typeof e.data.html!=='string')return
+  removeEventListener('message',receive)
+  document.open()
+  document.write(e.data.html)
+  document.close()
+ }
+ addEventListener('message',receive)
+ parent.postMessage('r2s:ready',location.origin)
+}
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; script-src 'self' blob: data: 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Real2Sim · 三维重建案例库</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="gallery.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header><div class="bar wrap"><button class="brand" data-nav="scene"><img src="mark.svg" alt="" width="36" height="36"><strong>Real2Sim</strong></button><nav id="sections" hidden></nav><button id="lock" class="outline" hidden>锁定</button><div id="badg">PRIVATE COLLECTION</div></div></header>
+<main class="wrap" id="root"><section class="gate"><div class="intro"><div class="eyebrow"><i></i> EGO RECONSTRUCTION LAB</div>
+<h1>从第一视角，<br>走进<span>三维现场。</span></h1>
+<p>对照实拍与重建画面，进入可交互的仿真环境，<br class="wide">查看独立资产和实测数据。</p>
+<a class="primary" id="access" href="https://github.com/m84650126-boop/real2sim-p20-assets/blob/main/cases/online.md" rel="noreferrer">从私有仓库进入 <b>↗</b></a>
+<p class="hint" id="notice" role="status">请使用有仓库访问权限的 GitHub 账号。</p></div>
+<div id="sketch"><canvas id="diagram" aria-hidden="true"></canvas><div class="caption">01 &nbsp; / &nbsp; SURFACE STUDY</div><div class="coords">X &nbsp; Y &nbsp; Z</div></div></section></main>
+<footer class="wrap"><span>Real2Sim &nbsp; / &nbsp; Reconstruction Gallery</span><span>MuJoCo &nbsp; · &nbsp; WebGL 2</span></footer>
+<noscript>请开启 JavaScript 以查看交互内容。</noscript>
+<script type="module" src="app.js"></script></body></html>
